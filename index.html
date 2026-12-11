@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السَّفَرُ وَالثُّقْبُ الْأَسْوَدُ | Interactive Reading, Writing & Meanings Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            story: ['Amiri', 'serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cosmic: {
+              950: '#090d16',
+              900: '#0f172a',
+              800: '#1e1b4b',
+              700: '#312e81',
+              500: '#6366f1',
+            },
+            coastal: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            sand: {
+              50: '#fdfbf7',
+              100: '#f7f3eb',
+              200: '#ede5d5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .story-font {
+      font-family: 'Amiri', serif;
+      line-height: 2.35;
+    }
+
+    .en-font {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Interactive word styling */
+    .story-word {
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 2px 1px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      border-bottom: 2px dashed transparent;
+    }
+
+    .story-word:hover {
+      background-color: #e0e7ff;
+      color: #312e81;
+      transform: translateY(-2px);
+      border-bottom-color: #6366f1;
+    }
+
+    .story-word.active-word {
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      transform: scale(1.06);
+      border-bottom-color: transparent;
+    }
+
+    .story-word.speaking-word {
+      background-color: #fde047;
+      color: #0f172a !important;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.5);
+      transform: scale(1.08);
+    }
+
+    .story-word.explored-word {
+      border-bottom: 2px dotted #10b981;
+    }
+
+    .story-word.mastered-word {
+      background-color: #ecfdf5;
+      border-bottom: 2px solid #059669;
+    }
+
+    /* Subtle Black Hole Cosmic Header Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .black-hole-ring {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .tab-btn-active {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      color: white;
+      box-shadow: 0 6px 16px -4px rgba(49, 46, 129, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Cosmic & Coastal Header -->
+  <header class="bg-gradient-to-l from-cosmic-950 via-cosmic-900 to-cosmic-800 text-white shadow-xl relative overflow-hidden">
+    <!-- Decorative Black Hole & Stars -->
+    <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full border border-indigo-400/20 black-hole-ring pointer-events-none flex items-center justify-center">
+      <div class="w-44 h-44 rounded-full border border-purple-400/30 flex items-center justify-center">
+        <div class="w-24 h-24 rounded-full bg-black shadow-[0_0_40px_10px_rgba(99,102,241,0.5)]"></div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:py-5 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Title & Subtitle -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-2xl shadow-lg shrink-0">
+            🌌
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">السَّفَرُ وَالثُّقْبُ الْأَسْوَدُ</h1>
+              <span class="en-font text-xs sm:text-sm bg-white/10 backdrop-blur px-2.5 py-0.5 rounded-full text-indigo-200 border border-white/10">
+                Travel & The Black Hole
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              اضغط على أي كلمة في القصة للقراءة والاستماع والمعنى بالإنجليزية • تدرب على الكتابة والإملاء
+            </p>
+          </div>
+        </div>
+
+        <!-- Score & Progress Stats -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-amber-400 text-lg">⭐</span>
+            <div>
+              <div class="text-[10px] text-slate-300 leading-none">النقاط | Score</div>
+              <div id="stat-score" class="font-bold text-sm sm:text-base en-font">0</div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-sky-400 text-lg">🔍</span>
+            <div>
+              <div class="text-[10px] text-slate-300 leading-none">كلمات مستكشفة</div>
+              <div class="font-bold text-sm sm:text-base en-font"><span id="stat-explored">0</span>/<span id="stat-total-words">0</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <span class="text-emerald-400 text-lg">✍️</span>
+            <div>
+              <div class="text-[10px] text-slate-300 leading-none">كلمات متقنة</div>
+              <div id="stat-mastered" class="font-bold text-sm sm:text-base en-font">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Modes Bar -->
+      <nav class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="switchTab('read')" id="tab-read" class="tab-btn-active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer">
+          <span>📖</span>
+          <span>القراءة وكل كلمة</span>
+          <span class="en-font text-[11px] opacity-80 hidden md:inline">(Read & Explore)</span>
+        </button>
+        <button onclick="switchTab('meanings')" id="tab-meanings" class="bg-white/10 hover:bg-white/20 text-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer">
+          <span>🎯</span>
+          <span>تحدي المعاني</span>
+          <span class="en-font text-[11px] opacity-80 hidden md:inline">(Meanings Quiz)</span>
+        </button>
+        <button onclick="switchTab('writing')" id="tab-writing" class="bg-white/10 hover:bg-white/20 text-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer">
+          <span>⌨️</span>
+          <span>الكتابة والإملاء</span>
+          <span class="en-font text-[11px] opacity-80 hidden md:inline">(Writing & Spelling)</span>
+        </button>
+        <button onclick="switchTab('fill')" id="tab-fill" class="bg-white/10 hover:bg-white/20 text-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer">
+          <span>🧩</span>
+          <span>أكمل القصة</span>
+          <span class="en-font text-[11px] opacity-80 hidden md:inline">(Fill Blanks)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Notification Banner -->
+  <div id="toast-box" class="fixed bottom-4 left-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-content" class="bg-cosmic-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-indigo-400/30 flex items-center gap-3 text-sm font-semibold">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">مرحباً بك!</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: INTERACTIVE READING & WORD EXPLORER ==================== -->
+    <section id="view-read" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Story Reading Column (8 cols on desktop) -->
+      <div class="lg:col-span-8 bg-sand-50 rounded-3xl shadow-md border border-sand-200 p-5 sm:p-8">
+        <!-- Reading Controls Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-sand-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleReadFullStory()" id="btn-read-all" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition cursor-pointer">
+              <span id="read-all-icon">🔊</span>
+              <span id="read-all-text">استماع للقصة كاملة</span>
+            </button>
+
+            <button onclick="toggleTranslations()" id="btn-toggle-trans" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-900 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <span>🌐</span>
+              <span>ترجمة الفقرات: <span id="trans-state">مخفية</span></span>
+            </button>
+
+            <button onclick="toggleTashkeel()" id="btn-toggle-tashkeel" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <span>✍️</span>
+              <span>التشكيل: <span id="tashkeel-state">مُفعّل</span></span>
+            </button>
+          </div>
+
+          <!-- Font Size & Speed -->
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold text-slate-600">السرعة:</label>
+            <select id="speech-rate" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold en-font">
+              <option value="0.7">0.7x (بطيء)</option>
+              <option value="0.9" selected>0.9x (عادي)</option>
+              <option value="1.15">1.15x (سريع)</option>
+            </select>
+            <button onclick="changeFontSize(-2)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-sm cursor-pointer" title="تصغير الخط">A-</button>
+            <button onclick="changeFontSize(2)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-sm cursor-pointer" title="تكبير الخط">A+</button>
+          </div>
+        </div>
+
+        <!-- Story Title Interactive -->
+        <div class="text-center mb-6">
+          <div id="story-title-container" class="story-font text-2xl sm:text-4xl font-bold text-cosmic-800 inline-block px-4 py-2 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+            <!-- Populated by JS -->
+          </div>
+          <p class="en-font text-xs sm:text-sm text-slate-500 mt-1 font-medium">Travel and the Black Hole — Click any word below!</p>
+        </div>
+
+        <!-- Story Paragraphs Container -->
+        <div id="story-paragraphs" class="space-y-6 text-slate-900" style="font-size: 24px;">
+          <!-- Populated dynamically with clickable words -->
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-8 pt-4 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> الكلمة المحددة</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-b-2 border-dotted border-emerald-500 inline-block"></span> كلمة تم استكشافها</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border-b-2 border-emerald-600 inline-block"></span> كلمة متقنة كتابةً</span>
+          </div>
+          <span class="en-font text-slate-400">Tip: Click any word to hear & translate it</span>
+        </div>
+      </div>
+
+      <!-- Sticky Word Inspector Card (4 cols on desktop) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-4 space-y-4">
+        <div id="word-inspector" class="bg-white rounded-3xl shadow-lg border border-indigo-100 overflow-hidden">
+          <!-- Card Header -->
+          <div class="bg-gradient-to-l from-cosmic-900 to-cosmic-700 text-white px-5 py-4 flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-base">بطاقة الكلمة التفاعلية</h2>
+              <p class="en-font text-[11px] text-indigo-200">Interactive Word Inspector</p>
+            </div>
+            <span id="inspector-pos-badge" class="en-font text-xs bg-white/15 px-2.5 py-1 rounded-full font-semibold">
+              Word Info
+            </span>
+          </div>
+
+          <!-- Word Details Body -->
+          <div class="p-5 sm:p-6">
+            <div class="text-center bg-slate-50 rounded-2xl p-4 border border-slate-200/80 relative">
+              <div id="inspector-word-tashkeel" class="story-font text-4xl sm:text-5xl font-bold text-cosmic-900 mb-1">
+                السَّفَرُ
+              </div>
+              <div id="inspector-word-plain" class="text-sm text-slate-500 font-semibold">
+                بدون تشكيل: السفر
+              </div>
+              <div id="inspector-translit" class="en-font text-xs font-medium text-indigo-600 mt-1">
+                /as-safaru/
+              </div>
+
+              <!-- Audio Buttons -->
+              <div class="mt-4 flex items-center justify-center gap-2">
+                <button onclick="speakCurrentWord(0.85)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+                  <span>🔊</span>
+                  <span>نطق الكلمة</span>
+                </button>
+                <button onclick="speakCurrentWord(0.5)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="نطق بطيء">
+                  <span>🐢</span>
+                  <span>بطيء</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- English Meaning Box -->
+            <div class="mt-4 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 text-left" dir="ltr">
+              <div class="flex items-center justify-between">
+                <span class="en-font text-[11px] font-bold uppercase tracking-wider text-emerald-700">English Meaning</span>
+                <button onclick="speakEnglishMeaning()" class="text-emerald-700 hover:text-emerald-900 text-xs font-bold flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-emerald-200 cursor-pointer">
+                  <span>🔈</span> Listen EN
+                </button>
+              </div>
+              <div id="inspector-en-meaning" class="en-font text-xl font-bold text-slate-900 mt-1">
+                Travel / Traveling
+              </div>
+              <div id="inspector-en-context" class="en-font text-xs text-slate-600 mt-1">
+                Context: Journeying from one place to another.
+              </div>
+            </div>
+
+            <!-- Quick Writing Practice Mini-Box right inside Inspector -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-bold text-slate-700">✍️ اكتب هذه الكلمة للتدريب السريع:</label>
+                <span id="quick-write-status" class="text-xs font-bold text-emerald-600 hidden">أحسنت! ✓</span>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="quick-write-input" placeholder="اكتب الكلمة هنا..." class="flex-1 border-2 border-slate-200 focus:border-indigo-500 rounded-xl px-3 py-2 text-base font-bold text-center outline-none transition" />
+                <button onclick="checkQuickWrite()" class="bg-cosmic-800 hover:bg-cosmic-900 text-white px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+                  تحقق
+                </button>
+              </div>
+            </div>
+
+            <!-- Jump to Full Writing Challenge with this word -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button onclick="practiceSelectedWordInGame('ar')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 py-2.5 px-3 rounded-xl text-xs font-bold transition cursor-pointer">
+                📝 تدريب إملاء عربي
+              </button>
+              <button onclick="practiceSelectedWordInGame('en')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 py-2.5 px-3 rounded-xl text-xs font-bold transition cursor-pointer en-font">
+                🔤 Write English Meaning
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Vocabulary Progress Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+            <span>تقدم استكشاف كلمات القصة</span>
+            <span id="progress-percent" class="en-font text-indigo-600">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== TAB 2: ENGLISH MEANINGS QUIZ GAME ==================== -->
+    <section id="view-meanings" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <!-- Quiz Header -->
+        <div class="bg-gradient-to-l from-indigo-900 to-cosmic-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+              <span>🎯</span>
+              <span>لعبة تحدي المعاني بالإنجليزية</span>
+            </h2>
+            <p class="en-font text-xs text-indigo-200 mt-1">Match every Arabic word from the story with its English meaning</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/10 px-3 py-1.5 rounded-xl text-center">
+              <div class="text-[10px] text-indigo-200">سلسلة الفوز 🔥</div>
+              <div id="quiz-streak" class="font-bold en-font text-base">0</div>
+            </div>
+            <select id="quiz-direction" onchange="nextQuizQuestion()" class="bg-white/15 border border-white/20 text-white rounded-xl px-3 py-2 text-xs font-bold outline-none">
+              <option value="ar-to-en" class="text-slate-900">عربي ➔ English</option>
+              <option value="en-to-ar" class="text-slate-900">English ➔ عربي</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quiz Question Body -->
+        <div class="p-6 sm:p-8">
+          <div class="text-center bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-6">
+            <span id="quiz-prompt-label" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+              ما معنى هذه الكلمة بالإنجليزية؟
+            </span>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <div id="quiz-question-word" class="story-font text-4xl sm:text-5xl font-bold text-slate-900">
+                الثُّقْبُ الْأَسْوَدُ
+              </div>
+              <button onclick="speakQuizWord()" class="w-11 h-11 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-md transition cursor-pointer" title="استمع للنطق">
+                🔊
+              </button>
+            </div>
+            <div id="quiz-question-hint" class="text-xs text-slate-500 mt-2">
+              الفقرة: 1 • النوع: Noun
+            </div>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 4 options generated dynamically -->
+          </div>
+
+          <!-- Feedback & Next Button -->
+          <div id="quiz-feedback" class="mt-6 hidden rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="quiz-feedback-text" class="font-bold text-sm"></div>
+            <button onclick="nextQuizQuestion()" class="bg-cosmic-800 hover:bg-cosmic-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer shrink-0">
+              السؤال التالي ⬅️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WRITING & SPELLING CHALLENGE ==================== -->
+    <section id="view-writing" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-l from-emerald-800 to-teal-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+              <span>⌨️</span>
+              <span>تحدي الكتابة والإملاء (عربي & English)</span>
+            </h2>
+            <p class="en-font text-xs text-emerald-200 mt-1">Listen, read the clue, and type the word accurately</p>
+          </div>
+
+          <!-- Mode Switcher -->
+          <div class="flex bg-black/25 p-1 rounded-xl">
+            <button onclick="setWritingMode('ar')" id="wmode-ar" class="bg-white text-emerald-900 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+              كتابة بالعربية ✍️
+            </button>
+            <button onclick="setWritingMode('en')" id="wmode-en" class="text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer en-font">
+              Write in English 🔤
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Clue Card -->
+          <div class="bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center mb-6">
+            <div id="write-instruction" class="text-xs font-bold text-emerald-700 mb-2">
+              استمع للكلمة واقرأ معناها بالإنجليزية ثم اكتبها بالعربية:
+            </div>
+
+            <div id="write-clue-main" class="en-font text-2xl sm:text-3xl font-extrabold text-slate-900 my-2">
+              Coastal city
+            </div>
+
+            <div id="write-clue-sub" class="text-xs text-slate-500 mb-4">
+              Context: A city located along the sea coast
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button onclick="speakWritingTarget(0.85)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow cursor-pointer">
+                <span>🔊</span>
+                <span>استمع للنطق</span>
+              </button>
+              <button onclick="speakWritingTarget(0.5)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                <span>🐢</span> بطيء
+              </button>
+              <button onclick="revealWritingHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                <span>💡</span> تلميح (حرف)
+              </button>
+            </div>
+
+            <!-- Hint display -->
+            <div id="write-hint-box" class="mt-3 text-sm font-bold text-amber-800 hidden"></div>
+          </div>
+
+          <!-- Input Field -->
+          <div class="max-w-md mx-auto">
+            <input
+              type="text"
+              id="writing-answer-input"
+              autocomplete="off"
+              placeholder="اكتب الإجابة هنا..."
+              class="w-full border-2 border-slate-300 focus:border-emerald-600 rounded-2xl px-4 py-3.5 text-xl sm:text-2xl font-bold text-center outline-none shadow-inner transition"
+            />
+
+            <!-- Action Buttons -->
+            <div class="mt-4 flex gap-3">
+              <button onclick="checkWritingAnswer()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
+                تحقق من الإجابة ✓
+              </button>
+              <button onclick="nextWritingWord()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-3 rounded-xl font-bold text-sm transition cursor-pointer">
+                تخطي ⏭️
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="writing-feedback" class="mt-5 hidden rounded-2xl p-4 text-center font-bold text-sm"></div>
+
+          <!-- On-screen Arabic Virtual Keyboard (Shown in Arabic mode) -->
+          <div id="arabic-keyboard" class="mt-6 pt-5 border-t border-slate-200">
+            <div class="text-xs text-slate-500 text-center mb-2 font-semibold">لوحة مفاتيح عربية مساعدة (اختياري)</div>
+            <div id="kb-keys" class="flex flex-wrap justify-center gap-1.5" dir="rtl">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FILL IN THE BLANKS STORY GAME ==================== -->
+    <section id="view-fill" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-l from-purple-900 to-cosmic-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+              <span>🧩</span>
+              <span>أكمل جمل القصة بالكلمة المناسبة</span>
+            </h2>
+            <p class="en-font text-xs text-purple-200 mt-1">Use the English meaning clue to complete the Arabic sentence from the story</p>
+          </div>
+          <button onclick="nextFillSentence()" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            جملة جديدة 🔄
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Sentence Display -->
+          <div class="bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center mb-6">
+            <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-900 px-3 py-1 rounded-full text-xs font-bold mb-4">
+              <span>المعنى المطلوب بالإنجليزية:</span>
+              <span id="fill-en-clue" class="en-font underline">Green coastal</span>
+            </div>
+
+            <div id="fill-sentence-box" class="story-font text-2xl sm:text-3xl font-bold text-slate-900 leading-loose">
+              <!-- Sentence with blank slot -->
+            </div>
+          </div>
+
+          <!-- Word Bank Choices -->
+          <div class="text-center text-xs font-bold text-slate-500 mb-3">اختر الكلمة الصحيحة لإكمال الفراغ:</div>
+          <div id="fill-choices" class="flex flex-wrap justify-center gap-3">
+            <!-- Choices generated dynamically -->
+          </div>
+
+          <div id="fill-feedback" class="mt-6 hidden rounded-2xl p-4 text-center font-bold text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-8">
+    <p>تطبيق تفاعلي لتعلم القراءة والكتابة والمفردات الإنجليزية من قصة <strong class="text-slate-700">«السَّفَرُ وَالثُّقْبُ الْأَسْوَدُ»</strong></p>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. COMPLETE STORY DATA & COMPREHENSIVE WORD-BY-WORD DICTIONARY
+     * Every single word from the uploaded story text is mapped with:
+     * - id, paragraph index, tashkeel form, plain form, transliteration,
+     *   English meaning, contextual note, and part of speech.
+     * =========================================================================
+     */
+
+    const STORY_TITLE = "السَّفَرُ وَالثُّقْبُ الْأَسْوَدُ";
+
+    const STORY_PARAGRAPHS = [
+      {
+        ar: "يَعِيشُ فَارِسٌ فِي مَدِينَةٍ سَاحِلِيَّةٍ خَضْرَاءَ تُطِلُّ عَلَى الْبَحْرِ الْأَبْيَضِ الْمُتَوَسِّطِ تُشْبِهُ الْبُسْتَانَ الْكَبِيرَ، وَهُوَ الْأَخُ الْأَصْغَرُ مِنْ بَيْنِ ثَلَاثَةِ إِخْوَةٍ، كَانَ مُرْتَبِطًا ارْتِبَاطًا شَدِيدًا بِأُمِّهِ وَأَبِيهِ، حَيْثُ أَصْبَحَ وَحِيدًا فِي الْبَيْتِ بَعْدَمَا سَافَرَ أَخُوهُ الْأَكْبَرُ إِلَى الْعَمَلِ وَأُخْتُهُ إِلَى الدِّرَاسَةِ.",
+        en: "Faris lives in a green coastal city overlooking the Mediterranean Sea that resembles a large orchard. He is the youngest brother among three siblings, and he was strongly attached to his mother and father, as he became alone at home after his older brother traveled for work and his sister for study."
+      },
+      {
+        ar: "كَانَ فَارِسٌ يَرْفُضُ الْمُشَارَكَةَ فِي أَيِّ رِحْلَةٍ مَدْرَسِيَّةٍ؛ مُبَرِّرًا ذَلِكَ بِأَنَّهُ لَا يُحِبُّ أَنْ يَتْرُكَ وَالِدَيْهِ بِمُفْرَدِهِمَا، كَمَا أَنَّهُ لَا تُوجَدُ مَدِينَةٌ بِجَمَالِ مَدِينَتِهِ، لَكِنْ - فِي الْحَقِيقَةِ - أَصْبَحَ لَدَى فَارِسٍ مُنْذُ الصِّغَرِ خَوْفٌ مَرَضِيٌّ (فُوبِيَا) مِنَ السَّفَرِ.",
+        en: "Faris used to refuse participating in any school trip, justifying that by saying he does not like leaving his parents alone, and that no city matches the beauty of his city. However—in truth—since childhood, Faris had developed a pathological fear (phobia) of travel."
+      },
+      {
+        ar: "فِي كُلِّ مَرَّةٍ كَانَ يُذْكَرُ مَوْضُوعُ السَّفَرِ أَمَامَ فَارِسٍ، يَتَخَيَّلُ السَّفَرَ كَالثُّقْبِ الْأَسْوَدِ الَّذِي يَبْتَلِعُ النَّاسَ، وَيَجْهَلُ مَا وَرَاءَهُ، كَمَا كَانَ يَتَصَبَّبُ عَرَقًا ثُمَّ يُنْهِي الْحَدِيثَ مُبَاشَرَةً.",
+        en: "Every time the topic of travel was mentioned in front of Faris, he imagined travel like a black hole that swallows people, not knowing what lies beyond it; he would also break out in a sweat and immediately end the conversation."
+      },
+      {
+        ar: "وَفِي يَوْمٍ مِنَ الْأَيَّامِ تَعَرَّضَ فَارِسٌ لِلسُّخْرِيَةِ مِنْ زُمَلَائِهِ بِسَبَبِ رَأْيِهِ الْغَرِيبِ فِي السَّفَرِ، فَشَعَرَ بِحُزْنٍ خَانِقٍ كَالْكَابُوسِ، وَقَرَّرَ أَنْ يَتَحَدَّثَ مَعَ الْأَخِصَّائِيِّ الِاجْتِمَاعِيِّ فِي الْمَدْرَسَةِ الَّذِي كَشَفَ لِفَارِسٍ عَمَّا كَانَ يَجْهَلُهُ وَرَاءَ هَذَا الثُّقْبِ الْأَسْوَدِ، فَعَرَفَ أَنَّ فِي السَّفَرِ تَرْفِيهًا عَنِ النَّفْسِ، وَتَحْصِيلًا لِلْعِلْمِ، وَاكْتِسَابًا لِلْخِبْرَاتِ، وَتَكْوِينَ صَدَاقَاتٍ جَدِيدَةٍ، وَالتَّحَلِّيَ بِالشَّجَاعَةِ وَالثِّقَةِ بِالنَّفْسِ، وَتَجْرِبَةَ أَشْيَاءَ...",
+        en: "One day, Faris was mocked by his classmates because of his strange opinion about travel, so he felt a suffocating sadness like a nightmare. He decided to speak with the school social worker, who revealed to Faris what he didn't know behind this black hole. He learned that travel brings recreation for the soul, acquiring knowledge, gaining experiences, forming new friendships, embracing courage and self-confidence, and trying new things..."
+      }
+    ];
+
+    // Normalized Arabic dictionary covering EVERY word in the story
+    const WORD_LEXICON = {
+      "السفر": { en: "Travel / Traveling", translit: "as-safar", pos: "Noun", context: "Journeying from one place to another" },
+      "والثقب": { en: "And the hole", translit: "wath-thuqb", pos: "Noun", context: "Combined with 'and' (و)" },
+      "الثقب": { en: "The hole / cavity", translit: "ath-thuqb", pos: "Noun", context: "Part of 'Black Hole'" },
+      "الأسود": { en: "The black", translit: "al-aswad", pos: "Adjective", context: "Describing the Black Hole" },
+      "يعيش": { en: "Lives", translit: "ya'eesh", pos: "Verb", context: "Present tense: he lives" },
+      "فارس": { en: "Faris (Knight)", translit: "Faaris", pos: "Proper Noun", context: "Main character's name; literally means 'knight'" },
+      "في": { en: "In / At", translit: "fee", pos: "Preposition", context: "Indicates location or state" },
+      "مدينة": { en: "City / Town", translit: "madeenah", pos: "Noun", context: "Urban settlement" },
+      "ساحلية": { en: "Coastal", translit: "saahiliyyah", pos: "Adjective", context: "Located near the sea coast" },
+      "خضراء": { en: "Green", translit: "khadraa'", pos: "Adjective", context: "Lush and full of vegetation" },
+      "تطل": { en: "Overlooks", translit: "tutillu", pos: "Verb", context: "Looks out over the sea" },
+      "على": { en: "On / Upon / Over", translit: "'alaa", pos: "Preposition", context: "Preposition of direction/place" },
+      "البحر": { en: "The sea", translit: "al-bahr", pos: "Noun", context: "Large body of salt water" },
+      "الأبيض": { en: "The white", translit: "al-abyad", pos: "Adjective", context: "Part of 'Mediterranean Sea' in Arabic" },
+      "المتوسط": { en: "The Mediterranean / Middle", translit: "al-mutawassit", pos: "Adjective", context: "Al-Bahr Al-Abyad Al-Mutawassit = Mediterranean Sea" },
+      "تشبه": { en: "Resembles / Looks like", translit: "tushbihu", pos: "Verb", context: "Similar in appearance to" },
+      "البستان": { en: "The orchard / garden", translit: "al-bustaan", pos: "Noun", context: "A large garden with fruit trees" },
+      "الكبير": { en: "The large / big", translit: "al-kabeer", pos: "Adjective", context: "Great in size" },
+      "وهو": { en: "And he is", translit: "wa-huwa", pos: "Pronoun", context: "'And' + 'he'" },
+      "الأخ": { en: "The brother", translit: "al-akh", pos: "Noun", context: "Male sibling" },
+      "الأصغر": { en: "The youngest / smaller", translit: "al-asghar", pos: "Adjective", context: "Superlative: youngest" },
+      "من": { en: "From / Of / Among", translit: "min", pos: "Preposition", context: "Indicates part of a group" },
+      "بين": { en: "Between / Among", translit: "bayna", pos: "Preposition", context: "In the midst of" },
+      "ثلاثة": { en: "Three", translit: "thalaathah", pos: "Number", context: "Number 3" },
+      "إخوة": { en: "Brothers / Siblings", translit: "ikhwah", pos: "Noun (Plural)", context: "Plural of brother" },
+      "كان": { en: "Was / Used to be", translit: "kaana", pos: "Verb", context: "Past tense auxiliary verb" },
+      "مرتبطا": { en: "Attached / Connected", translit: "murtabitan", pos: "Adjective", context: "Closely bonded emotionally" },
+      "ارتباطا": { en: "Attachment / Connection", translit: "irtibaatan", pos: "Noun", context: "Cognate object emphasizing strong bond" },
+      "شديدا": { en: "Strong / Intense", translit: "shadeedan", pos: "Adjective", context: "Deeply / strongly" },
+      "بأمه": { en: "To his mother", translit: "bi-ummihi", pos: "Noun", context: "'With/to' + 'mother' + 'his'" },
+      "وأبيه": { en: "And his father", translit: "wa-abeehi", pos: "Noun", context: "'And' + 'father' + 'his'" },
+      "حيث": { en: "Where / As / Since", translit: "haythu", pos: "Conjunction", context: "Explaining the situation" },
+      "أصبح": { en: "Became", translit: "asbaha", pos: "Verb", context: "Transitioned into a new state" },
+      "وحيدا": { en: "Alone / Lonely", translit: "waheedan", pos: "Adjective", context: "By himself without siblings" },
+      "البيت": { en: "The house / home", translit: "al-bayt", pos: "Noun", context: "Family residence" },
+      "بعدما": { en: "After", translit: "ba'damaa", pos: "Conjunction", context: "Following the time when" },
+      "سافر": { en: "Traveled", translit: "saafara", pos: "Verb", context: "Past tense: went on a journey" },
+      "أخوه": { en: "His brother", translit: "akhoohu", pos: "Noun", context: "'Brother' + 'his'" },
+      "الأكبر": { en: "The oldest / elder", translit: "al-akbar", pos: "Adjective", context: "Superlative: eldest" },
+      "إلى": { en: "To / Towards", translit: "ilaa", pos: "Preposition", context: "Direction or purpose" },
+      "العمل": { en: "Work / Job", translit: "al-'amal", pos: "Noun", context: "Employment or labor" },
+      "وأخته": { en: "And his sister", translit: "wa-ukhtuhu", pos: "Noun", context: "'And' + 'sister' + 'his'" },
+      "الدراسة": { en: "Study / Education", translit: "ad-diraasah", pos: "Noun", context: "Academic learning" },
+      "يرفض": { en: "Refuses / Rejects", translit: "yarfudu", pos: "Verb", context: "Declines to participate" },
+      "المشاركة": { en: "Participation", translit: "al-mushaarakah", pos: "Noun", context: "Taking part in an activity" },
+      "أي": { en: "Any", translit: "ayyi", pos: "Determiner", context: "Whichever / any kind of" },
+      "رحلة": { en: "Trip / Excursion", translit: "rihlah", pos: "Noun", context: "A journey or outing" },
+      "مدرسية": { en: "School (adj.)", translit: "madrasiyyah", pos: "Adjective", context: "Related to school" },
+      "مبررا": { en: "Justifying", translit: "mubarriran", pos: "Adjective/Participle", context: "Giving an excuse or reason" },
+      "ذلك": { en: "That", translit: "dhaalika", pos: "Pronoun", context: "Demonstrative pronoun" },
+      "بأنه": { en: "That he", translit: "bi-annahu", pos: "Conjunction", context: "Introducing his explanation" },
+      "لا": { en: "Not / No", translit: "laa", pos: "Negation", context: "Negates the following verb" },
+      "يحب": { en: "Likes / Loves", translit: "yuhibbu", pos: "Verb", context: "Feels affection or preference" },
+      "أن": { en: "To (infinitive particle)", translit: "an", pos: "Particle", context: "Connects two verbs" },
+      "يترك": { en: "Leaves", translit: "yatruka", pos: "Verb", context: "To leave behind" },
+      "والديه": { en: "His parents", translit: "waalidayhi", pos: "Noun (Dual)", context: "Both mother and father" },
+      "بمفردهما": { en: "By themselves / Alone", translit: "bi-mufradihimaa", pos: "Adverbial", context: "Dual form: the two of them alone" },
+      "كما": { en: "Also / Just as", translit: "kamaa", pos: "Conjunction", context: "Adds another point" },
+      "أنه": { en: "That it / That he", translit: "annahu", pos: "Conjunction", context: "Emphasis particle" },
+      "توجد": { en: "Exists / Is found", translit: "toojadu", pos: "Verb", context: "There is" },
+      "بجمال": { en: "With the beauty of", translit: "bi-jamaali", pos: "Noun", context: "'With' + 'beauty'" },
+      "مدينته": { en: "His city", translit: "madeenatihi", pos: "Noun", context: "'City' + 'his'" },
+      "لكن": { en: "But / However", translit: "laakin", pos: "Conjunction", context: "Shows contrast" },
+      "الحقيقة": { en: "The truth / reality", translit: "al-haqeeqah", pos: "Noun", context: "In reality / actually" },
+      "لدى": { en: "Has / With", translit: "ladaa", pos: "Preposition", context: "Indicates possession of a feeling" },
+      "منذ": { en: "Since", translit: "mundhu", pos: "Preposition", context: "Starting from a time in the past" },
+      "الصغر": { en: "Childhood / Young age", translit: "as-sighar", pos: "Noun", context: "Early years of life" },
+      "خوف": { en: "Fear", translit: "khawf", pos: "Noun", context: "Feeling of anxiety or dread" },
+      "مرضي": { en: "Pathological / Extreme", translit: "maradiyy", pos: "Adjective", context: "Unhealthy or excessive fear" },
+      "فوبيا": { en: "Phobia", translit: "foobiyaa", pos: "Noun", context: "Irrational fear (loanword)" },
+      "كل": { en: "Every / Each", translit: "kulli", pos: "Determiner", context: "Each time" },
+      "مرة": { en: "Time / Occasion", translit: "marrah", pos: "Noun", context: "Single instance" },
+      "يذكر": { en: "Is mentioned", translit: "yudhkaru", pos: "Verb (Passive)", context: "Brought up in conversation" },
+      "موضوع": { en: "Topic / Subject", translit: "mawdoo'", pos: "Noun", context: "Theme of discussion" },
+      "أمام": { en: "In front of", translit: "amaama", pos: "Preposition", context: "In the presence of" },
+      "يتخيل": { en: "Imagines", translit: "yatakhayyalu", pos: "Verb", context: "Forms a mental image" },
+      "كالثقب": { en: "Like the hole", translit: "kath-thuqb", pos: "Noun", context: "'Like' (كـ) + 'the hole'" },
+      "الذي": { en: "Which / Who", translit: "alladhee", pos: "Relative Pronoun", context: "Refers to masculine singular noun" },
+      "يبتلع": { en: "Swallows / Devours", translit: "yabtali'u", pos: "Verb", context: "Pulls in completely like a black hole" },
+      "الناس": { en: "People", translit: "an-naas", pos: "Noun", context: "Human beings" },
+      "ويجهل": { en: "And does not know", translit: "wa-yajhalu", pos: "Verb", context: "Is ignorant of" },
+      "ما": { en: "What", translit: "maa", pos: "Pronoun", context: "That which" },
+      "وراءه": { en: "Behind it / Beyond it", translit: "waraa'ahu", pos: "Adverb", context: "What lies on the other side" },
+      "يتصبب": { en: "Pours / Drips", translit: "yatasabbabu", pos: "Verb", context: "Sweating heavily" },
+      "عرقا": { en: "Sweat", translit: "'araqan", pos: "Noun", context: "Perspiration from fear" },
+      "ثم": { en: "Then", translit: "thumma", pos: "Conjunction", context: "Next in sequence" },
+      "ينهي": { en: "Ends / Finishes", translit: "yunhee", pos: "Verb", context: "Stops the conversation" },
+      "الحديث": { en: "The conversation / talk", translit: "al-hadeeth", pos: "Noun", context: "Dialogue or discussion" },
+      "مباشرة": { en: "Immediately / Directly", translit: "mubaasharatan", pos: "Adverb", context: "Right away without delay" },
+      "وفي": { en: "And in / And on", translit: "wa-fee", pos: "Preposition", context: "'And' + 'on/in'" },
+      "يوم": { en: "Day", translit: "yawm", pos: "Noun", context: "One day" },
+      "الأيام": { en: "The days", translit: "al-ayyaam", pos: "Noun (Plural)", context: "'One of the days' = One day" },
+      "تعرض": { en: "Was exposed to / Faced", translit: "ta'arrada", pos: "Verb", context: "Experienced or endured" },
+      "للسخرية": { en: "To mockery / ridicule", translit: "lis-sukhriyah", pos: "Noun", context: "Being laughed at or teased" },
+      "زملائه": { en: "His classmates / peers", translit: "zumalaa'ihi", pos: "Noun (Plural)", context: "Fellow students" },
+      "بسبب": { en: "Because of", translit: "bi-sababi", pos: "Preposition", context: "Due to" },
+      "رأيه": { en: "His opinion", translit: "ra'yihi", pos: "Noun", context: "'Opinion' + 'his'" },
+      "الغريب": { en: "The strange / unusual", translit: "al-ghareeb", pos: "Adjective", context: "Odd or unfamiliar" },
+      "فشعر": { en: "So he felt", translit: "fa-sha'ara", pos: "Verb", context: "'So' + 'felt'" },
+      "بحزن": { en: "With sadness", translit: "bi-huzn", pos: "Noun", context: "Sorrow or grief" },
+      "خانق": { en: "Suffocating / Stifling", translit: "khaaniq", pos: "Adjective", context: "Overwhelming sadness" },
+      "كالكابوس": { en: "Like a nightmare", translit: "kal-kaaboos", pos: "Noun", context: "'Like' + 'nightmare'" },
+      "وقرر": { en: "And he decided", translit: "wa-qarrara", pos: "Verb", context: "Made up his mind" },
+      "يتحدث": { en: "Speaks / Talks", translit: "yatahaddatha", pos: "Verb", context: "To have a conversation" },
+      "مع": { en: "With", translit: "ma'a", pos: "Preposition", context: "Together with" },
+      "الأخصائي": { en: "The specialist / counselor", translit: "al-akhissaa'ee", pos: "Noun", context: "School counselor" },
+      "الاجتماعي": { en: "The social", translit: "al-ijtimaa'ee", pos: "Adjective", context: "Al-Akhissa'i Al-Ijtima'i = Social Worker" },
+      "المدرسة": { en: "The school", translit: "al-madrasah", pos: "Noun", context: "Educational institution" },
+      "كشف": { en: "Revealed / Uncovered", translit: "kashafa", pos: "Verb", context: "Showed the hidden truth" },
+      "لفارس": { en: "To Faris", translit: "li-Faaris", pos: "Proper Noun", context: "'To' + 'Faris'" },
+      "عما": { en: "About what", translit: "'ammaa", pos: "Preposition", context: "'About' (عن) + 'what' (ما)" },
+      "يجهله": { en: "He didn't know", translit: "yajhaluhu", pos: "Verb", context: "Was unaware of" },
+      "وراء": { en: "Behind / Beyond", translit: "waraa'a", pos: "Adverb", context: "Past the surface" },
+      "هذا": { en: "This", translit: "haadhaa", pos: "Pronoun", context: "Demonstrative pronoun (masculine)" },
+      "فعرف": { en: "So he knew / learned", translit: "fa-'arafa", pos: "Verb", context: "Realized and understood" },
+      "ترفيها": { en: "Recreation / Entertainment", translit: "tarfeehan", pos: "Noun", context: "Refreshing and enjoying oneself" },
+      "عن": { en: "For / About / From", translit: "'an", pos: "Preposition", context: "Part of 'tarfeehan 'an an-nafs'" },
+      "النفس": { en: "The soul / self", translit: "an-nafs", pos: "Noun", context: "Mind and spirit" },
+      "وتحصيلا": { en: "And acquiring / attaining", translit: "wa-tahseelan", pos: "Noun", context: "Gaining knowledge" },
+      "للعلم": { en: "Of knowledge / science", translit: "lil-'ilm", pos: "Noun", context: "Learning and education" },
+      "واكتسابا": { en: "And gaining", translit: "wa-iktisaaban", pos: "Noun", context: "Acquiring skills/experiences" },
+      "للخبرات": { en: "Of experiences", translit: "lil-khibraat", pos: "Noun (Plural)", context: "Practical life experiences" },
+      "وتكوين": { en: "And forming / building", translit: "wa-takween", pos: "Noun", context: "Creating relationships" },
+      "صداقات": { en: "Friendships", translit: "sadaaqaat", pos: "Noun (Plural)", context: "Bonds with friends" },
+      "جديدة": { en: "New", translit: "jadeedah", pos: "Adjective", context: "Fresh / not old" },
+      "والتحلي": { en: "And embracing / being adorned with", translit: "wat-tahallee", pos: "Noun", context: "Adopting noble qualities" },
+      "بالشجاعة": { en: "With courage / bravery", translit: "bish-shajaa'ah", pos: "Noun", context: "Overcoming fear" },
+      "والثقة": { en: "And confidence", translit: "wath-thiqah", pos: "Noun", context: "Self-assurance" },
+      "بالنفس": { en: "In oneself", translit: "bin-nafs", pos: "Noun", context: "Self-confidence" },
+      "وتجربة": { en: "And trying / experiencing", translit: "wa-tajribah", pos: "Noun", context: "Trying out new things" },
+      "أشياء": { en: "Things", translit: "ashyaa'", pos: "Noun (Plural)", context: "New experiences and things" }
+    };
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & HELPERS
+     * =========================================================================
+     */
+    const state = {
+      score: 0,
+      streak: 0,
+      exploredWords: new Set(),
+      masteredWords: new Set(),
+      showTranslations: false,
+      showTashkeel: true,
+      fontSize: 24,
+      selectedWordObj: null,
+      allWordObjects: [], // Every word token in the story
+      uniqueVocabList: [], // Unique vocabulary items for games
+      isReadingFull: false,
+      writingMode: 'ar', // 'ar' or 'en'
+      currentQuizItem: null,
+      currentWritingItem: null,
+      writingHintCount: 0,
+      currentFillItem: null
+    };
+
+    // Strip Arabic diacritics (Tashkeel) and punctuation for clean matching
+    function stripTashkeel(str) {
+      return str.replace(/[\u064B-\u065F\u0670]/g, '');
+    }
+
+    function normalizeArabic(str) {
+      return stripTashkeel(str)
+        .replace(/[،؛:.!؟\-()"«»…]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .trim();
+    }
+
+    function cleanWordKey(rawToken) {
+      return stripTashkeel(rawToken)
+        .replace(/[،؛:.!؟\-()"«»…]/g, '')
+        .trim();
+    }
+
+    // Simple Web Audio API Sound Effects (No external URLs required)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(type) {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(180, now + 0.15);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {
+        // Ignore audio context errors if blocked
+      }
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // Text-to-Speech helper
+    function speakText(text, lang = 'ar-SA', rate = 0.9, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('المتصفح لا يدعم النطق الصوتي', '🔇');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = rate;
+
+      // Try to pick an appropriate Arabic or English voice
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(lang.split('-')[0]));
+      if (matchedVoice) utterance.voice = matchedVoice;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * =========================================================================
+     * 3. RENDERING THE INTERACTIVE STORY (EVERY WORD CLICKABLE)
+     * =========================================================================
+     */
+    function buildStoryUI() {
+      const titleContainer = document.getElementById('story-title-container');
+      const paragraphsContainer = document.getElementById('story-paragraphs');
+      titleContainer.innerHTML = '';
+      paragraphsContainer.innerHTML = '';
+      state.allWordObjects = [];
+
+      let wordCounter = 0;
+
+      // Helper to tokenize a string into clickable word spans while preserving punctuation
+      function createWordElements(text, paraIndex, container) {
+        const tokens = text.split(/\s+/);
+        tokens.forEach((rawToken) => {
+          if (!rawToken) return;
+
+          // Separate leading/trailing punctuation if attached
+          const match = rawToken.match(/^([("«-]*)(.+?)([،؛:.!؟)"»…-]*)$/);
+          const leadPunct = match ? match[1] : '';
+          const coreWord = match ? match[2] : rawToken;
+          const trailPunct = match ? match[3] : '';
+
+          if (leadPunct) {
+            const pSpan = document.createElement('span');
+            pSpan.textContent = leadPunct;
+            container.appendChild(pSpan);
+          }
+
+          if (coreWord === '-') {
+            const dashSpan = document.createElement('span');
+            dashSpan.textContent = ' - ';
+            container.appendChild(dashSpan);
+            return;
+          }
+
+          const cleanKey = cleanWordKey(coreWord);
+          const lexEntry = WORD_LEXICON[cleanKey] || {
+            en: "Story vocabulary word",
+            translit: cleanKey,
+            pos: "Word",
+            context: "From the story 'Travel and the Black Hole'"
+          };
+
+          const wordObj = {
+            uid: `w-${wordCounter++}`,
+            tashkeel: coreWord,
+            plain: stripTashkeel(coreWord),
+            cleanKey: cleanKey,
+            paraIndex: paraIndex,
+            ...lexEntry
+          };
+
+          state.allWordObjects.push(wordObj);
+
+          const span = document.createElement('span');
+          span.id = wordObj.uid;
+          span.className = 'story-word';
+          span.textContent = state.showTashkeel ? wordObj.tashkeel : wordObj.plain;
+          span.title = `${wordObj.en} — اضغط للتفاصيل والنطق`;
+          span.onclick = () => selectStoryWord(wordObj);
+          container.appendChild(span);
+
+          if (trailPunct) {
+            const tSpan = document.createElement('span');
+            tSpan.textContent = trailPunct + ' ';
+            container.appendChild(tSpan);
+          } else {
+            container.appendChild(document.createTextNode(' '));
+          }
+        });
+      }
+
+      // Render Title Words
+      createWordElements(STORY_TITLE, 0, titleContainer);
+
+      // Render Paragraphs
+      STORY_PARAGRAPHS.forEach((para, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white/90 rounded-2xl p-4 sm:p-6 border border-sand-200/90 shadow-xs transition hover:border-indigo-200';
+
+        // Paragraph Top Header (Number + Listen Paragraph Button)
+        const pHeader = document.createElement('div');
+        pHeader.className = 'flex items-center justify-between mb-2 pb-2 border-b border-slate-100 text-xs';
+        pHeader.innerHTML = `
+          <span class="font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-full">الفقرة ${idx + 1}</span>
+          <button onclick="readSingleParagraph(${idx})" class="text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-lg font-bold flex items-center gap-1 transition cursor-pointer">
+            <span>🔊</span>
+            <span>استمع للفقرة</span>
+          </button>
+        `;
+        card.appendChild(pHeader);
+
+        // Arabic Text Container
+        const pText = document.createElement('p');
+        pText.className = 'story-font text-justify';
+        createWordElements(para.ar, idx + 1, pText);
+        card.appendChild(pText);
+
+        // English Translation Container (Toggleable)
+        const enDiv = document.createElement('div');
+        enDiv.id = `para-en-${idx}`;
+        enDiv.className = `${state.showTranslations ? '' : 'hidden'} mt-4 pt-3 border-t border-dashed border-slate-200 en-font text-sm sm:text-base text-slate-600 leading-relaxed bg-slate-50/80 p-3 rounded-xl`;
+        enDiv.dir = 'ltr';
+        enDiv.textContent = para.en;
+        card.appendChild(enDiv);
+
+        paragraphsContainer.appendChild(card);
+      });
+
+      // Build Unique Vocabulary List for Quizzes & Writing Games
+      const seenKeys = new Set();
+      state.uniqueVocabList = [];
+      state.allWordObjects.forEach(w => {
+        if (w.cleanKey.length >= 2 && !seenKeys.has(w.cleanKey) && WORD_LEXICON[w.cleanKey]) {
+          seenKeys.add(w.cleanKey);
+          state.uniqueVocabList.push(w);
+        }
+      });
+
+      document.getElementById('stat-total-words').textContent = state.uniqueVocabList.length;
+
+      // Select initial word ("السَّفَرُ")
+      if (state.allWordObjects.length > 0) {
+        selectStoryWord(state.allWordObjects[0], false);
+      }
+    }
+
+    function selectStoryWord(wordObj, shouldSpeak = true) {
+      // Remove active class from previous
+      document.querySelectorAll('.story-word.active-word').forEach(el => el.classList.remove('active-word'));
+
+      // Highlight selected
+      const el = document.getElementById(wordObj.uid);
+      if (el) {
+        el.classList.add('active-word');
+        el.classList.add('explored-word');
+      }
+
+      state.selectedWordObj = wordObj;
+
+      // Track exploration progress
+      if (!state.exploredWords.has(wordObj.cleanKey)) {
+        state.exploredWords.add(wordObj.cleanKey);
+        addScore(5);
+        updateStatsUI();
+      }
+
+      // Update Inspector Card
+      document.getElementById('inspector-word-tashkeel').textContent = wordObj.tashkeel;
+      document.getElementById('inspector-word-plain').textContent = `بدون تشكيل: ${wordObj.plain}`;
+      document.getElementById('inspector-translit').textContent = `/${wordObj.translit}/`;
+      document.getElementById('inspector-pos-badge').textContent = wordObj.pos;
+      document.getElementById('inspector-en-meaning').textContent = wordObj.en;
+      document.getElementById('inspector-en-context').textContent = `Context: ${wordObj.context}`;
+
+      // Reset quick write box
+      const qInput = document.getElementById('quick-write-input');
+      qInput.value = '';
+      qInput.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500');
+      document.getElementById('quick-write-status').classList.add('hidden');
+
+      if (shouldSpeak) {
+        playTone('pop');
+        const rate = parseFloat(document.getElementById('speech-rate').value) || 0.9;
+        speakText(wordObj.tashkeel, 'ar-SA', rate);
+      }
+    }
+
+    function speakCurrentWord(rate = 0.85) {
+      if (!state.selectedWordObj) return;
+      speakText(state.selectedWordObj.tashkeel, 'ar-SA', rate);
+    }
+
+    function speakEnglishMeaning() {
+      if (!state.selectedWordObj) return;
+      speakText(state.selectedWordObj.en, 'en-US', 0.95);
+    }
+
+    function checkQuickWrite() {
+      if (!state.selectedWordObj) return;
+      const input = document.getElementById('quick-write-input');
+      const userVal = normalizeArabic(input.value);
+      const targetVal = normalizeArabic(state.selectedWordObj.plain);
+
+      if (!userVal) return;
+
+      if (userVal === targetVal) {
+        playTone('success');
+        input.classList.remove('border-rose-500');
+        input.classList.add('border-emerald-500', 'bg-emerald-50');
+        document.getElementById('quick-write-status').classList.remove('hidden');
+        markWordMastered(state.selectedWordObj);
+        showToast('ممتاز! كتبت الكلمة بشكل صحيح', '🎉');
+      } else {
+        playTone('error');
+        input.classList.add('border-rose-500');
+        showToast('حاول مرة أخرى! انظر لحروف الكلمة أعلاه', '✍️');
+      }
+    }
+
+    function markWordMastered(wordObj) {
+      if (!state.masteredWords.has(wordObj.cleanKey)) {
+        state.masteredWords.add(wordObj.cleanKey);
+        addScore(15);
+        updateStatsUI();
+
+        // Highlight all instances of this word in the story as mastered
+        state.allWordObjects.forEach(w => {
+          if (w.cleanKey === wordObj.cleanKey) {
+            const el = document.getElementById(w.uid);
+            if (el) el.classList.add('mastered-word');
+          }
+        });
+      }
+    }
+
+    function practiceSelectedWordInGame(mode) {
+      if (!state.selectedWordObj) return;
+      switchTab('writing');
+      setWritingMode(mode, state.selectedWordObj);
+    }
+
+    // Read single paragraph or full story with word highlighting
+    function readSingleParagraph(idx) {
+      stopFullReading();
+      const rate = parseFloat(document.getElementById('speech-rate').value) || 0.9;
+      speakText(STORY_PARAGRAPHS[idx].ar, 'ar-SA', rate);
+      showToast(`جاري قراءة الفقرة ${idx + 1}...`, '🔊');
+    }
+
+    function toggleReadFullStory() {
+      if (state.isReadingFull) {
+        stopFullReading();
+        return;
+      }
+      state.isReadingFull = true;
+      document.getElementById('read-all-icon').textContent = '⏹️';
+      document.getElementById('read-all-text').textContent = 'إيقاف القراءة';
+
+      const fullText = STORY_TITLE + '. ' + STORY_PARAGRAPHS.map(p => p.ar).join(' ');
+      const rate = parseFloat(document.getElementById('speech-rate').value) || 0.9;
+
+      speakText(fullText, 'ar-SA', rate, () => {
+        stopFullReading();
+      });
+    }
+
+    function stopFullReading() {
+      state.isReadingFull = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('read-all-icon').textContent = '🔊';
+      document.getElementById('read-all-text').textContent = 'استماع للقصة كاملة';
+      document.querySelectorAll('.speaking-word').forEach(el => el.classList.remove('speaking-word'));
+    }
+
+    function toggleTranslations() {
+      state.showTranslations = !state.showTranslations;
+      document.getElementById('trans-state').textContent = state.showTranslations ? 'ظاهرة' : 'مخفية';
+      STORY_PARAGRAPHS.forEach((_, idx) => {
+        const el = document.getElementById(`para-en-${idx}`);
+        if (el) el.classList.toggle('hidden', !state.showTranslations);
+      });
+    }
+
+    function toggleTashkeel() {
+      state.showTashkeel = !state.showTashkeel;
+      document.getElementById('tashkeel-state').textContent = state.showTashkeel ? 'مُفعّل' : 'بدون تشكيل';
+      state.allWordObjects.forEach(w => {
+        const el = document.getElementById(w.uid);
+        if (el) el.textContent = state.showTashkeel ? w.tashkeel : w.plain;
+      });
+    }
+
+    function changeFontSize(delta) {
+      state.fontSize = Math.min(36, Math.max(18, state.fontSize + delta));
+      document.getElementById('story-paragraphs').style.fontSize = state.fontSize + 'px';
+    }
+
+    /**
+     * =========================================================================
+     * 4. TAB NAVIGATION & STATS UPDATES
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      stopFullReading();
+      const tabs = ['read', 'meanings', 'writing', 'fill'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('tab-btn-active');
+          btn.classList.remove('bg-white/10');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('bg-white/10');
+        }
+      });
+
+      if (tabName === 'meanings' && !state.currentQuizItem) nextQuizQuestion();
+      if (tabName === 'writing' && !state.currentWritingItem) nextWritingWord();
+      if (tabName === 'fill' && !state.currentFillItem) nextFillSentence();
+    }
+
+    function addScore(pts) {
+      state.score += pts;
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('stat-score').textContent = state.score;
+      document.getElementById('stat-explored').textContent = state.exploredWords.size;
+      document.getElementById('stat-mastered').textContent = state.masteredWords.size;
+
+      const total = state.uniqueVocabList.length || 1;
+      const pct = Math.min(100, Math.round((state.exploredWords.size / total) * 100));
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    /**
+     * =========================================================================
+     * 5. GAME 1: ENGLISH MEANINGS QUIZ GAME
+     * =========================================================================
+     */
+    function nextQuizQuestion() {
+      const direction = document.getElementById('quiz-direction').value;
+      const pool = state.uniqueVocabList;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      state.currentQuizItem = target;
+
+      // Pick 3 distractors
+      const distractors = [];
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      for (let item of shuffled) {
+        if (item.cleanKey !== target.cleanKey && item.en !== target.en) {
+          distractors.push(item);
+          if (distractors.length === 3) break;
+        }
+      }
+
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      const qWordEl = document.getElementById('quiz-question-word');
+      const qLabelEl = document.getElementById('quiz-prompt-label');
+      const qHintEl = document.getElementById('quiz-question-hint');
+      const optionsContainer = document.getElementById('quiz-options');
+      const feedbackBox = document.getElementById('quiz-feedback');
+
+      feedbackBox.classList.add('hidden');
+      optionsContainer.innerHTML = '';
+
+      if (direction === 'ar-to-en') {
+        qLabelEl.textContent = 'ما معنى هذه الكلمة بالإنجليزية؟';
+        qWordEl.textContent = target.tashkeel;
+        qWordEl.className = 'story-font text-4xl sm:text-5xl font-bold text-slate-900';
+        qHintEl.textContent = `الفقرة ${target.paraIndex} • ${target.pos}`;
+      } else {
+        qLabelEl.textContent = 'اختر الكلمة العربية المطابقة للمعنى الإنجليزي:';
+        qWordEl.textContent = target.en;
+        qWordEl.className = 'en-font text-2xl sm:text-4xl font-extrabold text-indigo-900';
+        qHintEl.textContent = `Context: ${target.context}`;
+      }
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/60 text-center font-bold transition cursor-pointer shadow-xs';
+        if (direction === 'ar-to-en') {
+          btn.classList.add('en-font', 'text-base', 'sm:text-lg', 'text-slate-800');
+          btn.textContent = opt.en;
+        } else {
+          btn.classList.add('story-font', 'text-2xl', 'sm:text-3xl', 'text-slate-900');
+          btn.textContent = opt.tashkeel;
+        }
+        btn.onclick = () => handleQuizAnswer(opt, btn, direction);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function speakQuizWord() {
+      if (!state.currentQuizItem) return;
+      const direction = document.getElementById('quiz-direction').value;
+      if (direction === 'ar-to-en') {
+        speakText(state.currentQuizItem.tashkeel, 'ar-SA', 0.85);
+      } else {
+        speakText(state.currentQuizItem.en, 'en-US', 0.95);
+      }
+    }
+
+    function handleQuizAnswer(selectedOpt, btnEl, direction) {
+      const target = state.currentQuizItem;
+      const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedbackBox = document.getElementById('quiz-feedback');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+      const isCorrect = selectedOpt.cleanKey === target.cleanKey;
+
+      if (isCorrect) {
+        playTone('success');
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+        state.streak++;
+        addScore(10 + state.streak * 2);
+        feedbackBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+        feedbackText.innerHTML = `✅ أحسنت! <span class="story-font text-lg mx-1">${target.tashkeel}</span> تعني <span class="en-font underline">${target.en}</span>`;
+        speakText(target.tashkeel, 'ar-SA', 0.9);
+      } else {
+        playTone('error');
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('bg-rose-500', 'border-rose-600', 'text-white');
+        state.streak = 0;
+
+        // Highlight correct button
+        allBtns.forEach(b => {
+          const txt = b.textContent.trim();
+          if ((direction === 'ar-to-en' && txt === target.en) || (direction === 'en-to-ar' && txt === target.tashkeel)) {
+            b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+          }
+        });
+
+        feedbackBox.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+        feedbackText.innerHTML = `❌ الإجابة الصحيحة: <span class="story-font text-lg mx-1">${target.tashkeel}</span> = <span class="en-font">${target.en}</span>`;
+      }
+
+      document.getElementById('quiz-streak').textContent = state.streak;
+    }
+
+    /**
+     * =========================================================================
+     * 6. GAME 2: WRITING & SPELLING CHALLENGE (ARABIC & ENGLISH)
+     * =========================================================================
+     */
+    function buildArabicKeyboard() {
+      const letters = [
+        'ا','أ','إ','آ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','ة','و','ي','ى','ء','ئ','ؤ'
+      ];
+      const container = document.getElementById('kb-keys');
+      container.innerHTML = '';
+      letters.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = ch;
+        btn.className = 'w-9 h-10 bg-slate-100 hover:bg-indigo-100 active:bg-indigo-200 text-slate-900 font-bold rounded-lg border border-slate-300 text-lg transition cursor-pointer';
+        btn.onclick = () => {
+          const inp = document.getElementById('writing-answer-input');
+          inp.value += ch;
+          inp.focus();
+        };
+        container.appendChild(btn);
+      });
+
+      // Backspace key
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.textContent = '⌫ مسح';
+      backBtn.className = 'px-3 h-10 bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold rounded-lg border border-rose-300 text-xs transition cursor-pointer';
+      backBtn.onclick = () => {
+        const inp = document.getElementById('writing-answer-input');
+        inp.value = inp.value.slice(0, -1);
+        inp.focus();
+      };
+      container.appendChild(backBtn);
+    }
+
+    function setWritingMode(mode, specificWord = null) {
+      state.writingMode = mode;
+      const btnAr = document.getElementById('wmode-ar');
+      const btnEn = document.getElementById('wmode-en');
+      const kb = document.getElementById('arabic-keyboard');
+      const input = document.getElementById('writing-answer-input');
+
+      if (mode === 'ar') {
+        btnAr.className = 'bg-white text-emerald-900 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer';
+        btnEn.className = 'text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer en-font';
+        kb.classList.remove('hidden');
+        input.dir = 'rtl';
+        input.placeholder = 'اكتب الكلمة بالعربية هنا...';
+      } else {
+        btnEn.className = 'bg-white text-emerald-900 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer en-font';
+        btnAr.className = 'text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer';
+        kb.classList.add('hidden');
+        input.dir = 'ltr';
+        input.placeholder = 'Type English meaning here...';
+      }
+
+      nextWritingWord(specificWord);
+    }
+
+    function nextWritingWord(specificWord = null) {
+      const pool = state.uniqueVocabList;
+      const item = specificWord || pool[Math.floor(Math.random() * pool.length)];
+      state.currentWritingItem = item;
+      state.writingHintCount = 0;
+
+      const instr = document.getElementById('write-instruction');
+      const mainClue = document.getElementById('write-clue-main');
+      const subClue = document.getElementById('write-clue-sub');
+      const hintBox = document.getElementById('write-hint-box');
+      const feedback = document.getElementById('writing-feedback');
+      const input = document.getElementById('writing-answer-input');
+
+      hintBox.classList.add('hidden');
+      feedback.classList.add('hidden');
+      input.value = '';
+      input.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500');
+
+      if (state.writingMode === 'ar') {
+        instr.textContent = 'استمع للكلمة واقرأ معناها بالإنجليزية ثم اكتبها بالعربية:';
+        mainClue.textContent = item.en;
+        mainClue.className = 'en-font text-2xl sm:text-3xl font-extrabold text-slate-900 my-2';
+        subClue.textContent = `Context: ${item.context} (${item.pos})`;
+        speakText(item.tashkeel, 'ar-SA', 0.85);
+      } else {
+        instr.textContent = 'اقرأ الكلمة العربية واستمع لنطقها ثم اكتب معناها بالإنجليزية:';
+        mainClue.textContent = item.tashkeel;
+        mainClue.className = 'story-font text-4xl sm:text-5xl font-bold text-cosmic-900 my-2';
+        subClue.textContent = `Transliteration: /${item.translit}/ • ${item.pos}`;
+        speakText(item.tashkeel, 'ar-SA', 0.85);
+      }
+    }
+
+    function speakWritingTarget(rate = 0.85) {
+      if (!state.currentWritingItem) return;
+      speakText(state.currentWritingItem.tashkeel, 'ar-SA', rate);
+    }
+
+    function revealWritingHint() {
+      if (!state.currentWritingItem) return;
+      state.writingHintCount++;
+      const hintBox = document.getElementById('write-hint-box');
+      hintBox.classList.remove('hidden');
+
+      if (state.writingMode === 'ar') {
+        const target = state.currentWritingItem.plain;
+        const shown = target.slice(0, state.writingHintCount);
+        hintBox.textContent = `تلميح: تبدأ بـ « ${shown}... » (${target.length} حروف)`;
+      } else {
+        // Primary English word before slash
+        const primaryEn = state.currentWritingItem.en.split('/')[0].trim();
+        const shown = primaryEn.slice(0, state.writingHintCount);
+        hintBox.textContent = `Hint: Starts with "${shown}..." (${primaryEn.length} letters)`;
+      }
+    }
+
+    function checkWritingAnswer() {
+      if (!state.currentWritingItem) return;
+      const input = document.getElementById('writing-answer-input');
+      const feedback = document.getElementById('writing-feedback');
+      const rawVal = input.value.trim();
+      if (!rawVal) return;
+
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-rose-50', 'text-rose-900');
+
+      if (state.writingMode === 'ar') {
+        const userNorm = normalizeArabic(rawVal);
+        const targetNorm = normalizeArabic(state.currentWritingItem.plain);
+
+        if (userNorm === targetNorm) {
+          playTone('success');
+          input.classList.add('border-emerald-500', 'bg-emerald-50');
+          feedback.classList.add('bg-emerald-50', 'text-emerald-900');
+          feedback.innerHTML = `🎉 رائع! الإملاء صحيح: <span class="story-font text-2xl mx-2">${state.currentWritingItem.tashkeel}</span> (+20 نقطة)`;
+          addScore(20);
+          markWordMastered(state.currentWritingItem);
+        } else {
+          playTone('error');
+          input.classList.add('border-rose-500');
+          feedback.classList.add('bg-rose-50', 'text-rose-900');
+          feedback.innerHTML = `❌ حاول مرة أخرى أو استخدم زر التلميح! الكلمة المطلوبة: <span class="story-font text-xl">${state.currentWritingItem.tashkeel}</span>`;
+        }
+      } else {
+        // Check against any valid English synonym separated by '/'
+        const validMeanings = state.currentWritingItem.en
+          .toLowerCase()
+          .split('/')
+          .map(s => s.replace(/\(.*?\)/g, '').trim());
+
+        const userEn = rawVal.toLowerCase().trim();
+        const isMatch = validMeanings.some(m =>
+          m === userEn ||
+          (userEn.length >= 3 && m.includes(userEn)) ||
+          (m.length >= 3 && userEn.includes(m))
+        );
+
+        if (isMatch) {
+          playTone('success');
+          input.classList.add('border-emerald-500', 'bg-emerald-50');
+          feedback.classList.add('bg-emerald-50', 'text-emerald-900');
+          feedback.innerHTML = `🎉 Excellent! <span class="story-font text-xl mx-1">${state.currentWritingItem.tashkeel}</span> = <span class="en-font font-bold">${state.currentWritingItem.en}</span> (+20 pts)`;
+          addScore(20);
+          speakText(state.currentWritingItem.en, 'en-US', 0.95);
+        } else {
+          playTone('error');
+          input.classList.add('border-rose-500');
+          feedback.classList.add('bg-rose-50', 'text-rose-900');
+          feedback.innerHTML = `❌ Not quite! Meaning: <span class="en-font font-bold">${state.currentWritingItem.en}</span>`;
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. GAME 3: FILL-IN-THE-BLANKS STORY SENTENCES
+     * =========================================================================
+     */
+    const FILL_SENTENCES = [
+      { before: "يَعِيشُ فَارِسٌ فِي مَدِينَةٍ", answerKey: "ساحلية", answerDisplay: "سَاحِلِيَّةٍ", after: "خَضْرَاءَ تُطِلُّ عَلَى الْبَحْرِ.", en: "Coastal" },
+      { before: "تُطِلُّ مَدِينَتُهُ عَلَى الْبَحْرِ الْأَبْيَضِ الْمُتَوَسِّطِ تُشْبِهُ", answerKey: "البستان", answerDisplay: "الْبُسْتَانَ", after: "الْكَبِيرَ.", en: "The orchard / garden" },
+      { before: "كَانَ فَارِسٌ", answerKey: "مرتبطا", answerDisplay: "مُرْتَبِطًا", after: "ارْتِبَاطًا شَدِيدًا بِأُمِّهِ وَأَبِيهِ.", en: "Attached / Connected" },
+      { before: "كَانَ فَارِسٌ يَرْفُضُ", answerKey: "المشاركة", answerDisplay: "الْمُشَارَكَةَ", after: "فِي أَيِّ رِحْلَةٍ مَدْرَسِيَّةٍ.", en: "Participation" },
+      { before: "أَصْبَحَ لَدَى فَارِسٍ مُنْذُ الصِّغَرِ خَوْفٌ مَرَضِيٌّ (فُوبِيَا) مِنَ", answerKey: "السفر", answerDisplay: "السَّفَرِ", after: ".", en: "Travel" },
+      { before: "يَتَخَيَّلُ السَّفَرَ كَالثُّقْبِ الْأَسْوَدِ الَّذِي", answerKey: "يبتلع", answerDisplay: "يَبْتَلِعُ", after: "النَّاسَ، وَيَجْهَلُ مَا وَرَاءَهُ.", en: "Swallows / Devours" },
+      { before: "كَمَا كَانَ يَتَصَبَّبُ", answerKey: "عرقا", answerDisplay: "عَرَقًا", after: "ثُمَّ يُنْهِي الْحَدِيثَ مُبَاشَرَةً.", en: "Sweat" },
+      { before: "تَعَرَّضَ فَارِسٌ", answerKey: "للسخرية", answerDisplay: "لِلسُّخْرِيَةِ", after: "مِنْ زُمَلَائِهِ بِسَبَبِ رَأْيِهِ الْغَرِيبِ.", en: "To mockery / ridicule" },
+      { before: "فَشَعَرَ بِحُزْنٍ خَانِقٍ", answerKey: "كالكابوس", answerDisplay: "كَالْكَابُوسِ", after: ".", en: "Like a nightmare" },
+      { before: "قَرَّرَ أَنْ يَتَحَدَّثَ مَعَ الْأَخِصَّائِيِّ", answerKey: "الاجتماعي", answerDisplay: "الِاجْتِمَاعِيِّ", after: "فِي الْمَدْرَسَةِ.", en: "The social (counselor)" },
+      { before: "عَرَفَ أَنَّ فِي السَّفَرِ", answerKey: "ترفيها", answerDisplay: "تَرْفِيهًا", after: "عَنِ النَّفْسِ، وَتَحْصِيلًا لِلْعِلْمِ.", en: "Recreation / Entertainment" },
+      { before: "وَالتَّحَلِّيَ", answerKey: "بالشجاعة", answerDisplay: "بِالشَّجَاعَةِ", after: "وَالثِّقَةِ بِالنَّفْسِ.", en: "With courage / bravery" }
+    ];
+
+    function nextFillSentence() {
+      const item = FILL_SENTENCES[Math.floor(Math.random() * FILL_SENTENCES.length)];
+      state.currentFillItem = item;
+
+      document.getElementById('fill-en-clue').textContent = item.en;
+      document.getElementById('fill-feedback').classList.add('hidden');
+
+      const box = document.getElementById('fill-sentence-box');
+      box.innerHTML = `
+        <span>${item.before}</span>
+        <span id="fill-blank-slot" class="inline-block min-w-[120px] px-4 py-1 mx-2 border-b-4 border-dashed border-purple-500 bg-purple-50 text-purple-800 rounded-xl">......</span>
+        <span>${item.after}</span>
+      `;
+
+      // Generate 4 choices
+      const distractors = FILL_SENTENCES
+        .filter(s => s.answerKey !== item.answerKey)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(s => s.answerDisplay);
+
+      const choices = [item.answerDisplay, ...distractors].sort(() => Math.random() - 0.5);
+      const choicesContainer = document.getElementById('fill-choices');
+      choicesContainer.innerHTML = '';
+
+      choices.forEach(choiceText => {
+        const btn = document.createElement('button');
+        btn.className = 'story-font text-2xl sm:text-3xl font-bold px-6 py-3 rounded-2xl bg-slate-100 hover:bg-purple-100 border-2 border-slate-200 hover:border-purple-500 text-slate-900 transition cursor-pointer shadow-xs';
+        btn.textContent = choiceText;
+        btn.onclick = () => checkFillChoice(choiceText, btn);
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    function checkFillChoice(chosenText, btnEl) {
+      const item = state.currentFillItem;
+      const slot = document.getElementById('fill-blank-slot');
+      const feedback = document.getElementById('fill-feedback');
+      const allBtns = document.getElementById('fill-choices').querySelectorAll('button');
+      allBtns.forEach(b => b.disabled = true);
+
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-rose-50', 'text-rose-900');
+
+      if (chosenText === item.answerDisplay) {
+        playTone('success');
+        slot.textContent = item.answerDisplay;
+        slot.className = 'inline-block px-4 py-1 mx-2 bg-emerald-500 text-white rounded-xl shadow';
+        btnEl.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        feedback.classList.add('bg-emerald-50', 'text-emerald-900');
+        feedback.textContent = `🎉 إجابة صحيحة! أحسنت إكمال الجملة (+15 نقطة)`;
+        addScore(15);
+
+        const fullSentence = `${item.before} ${item.answerDisplay} ${item.after}`;
+        speakText(fullSentence, 'ar-SA', 0.9);
+      } else {
+        playTone('error');
+        slot.textContent = item.answerDisplay;
+        slot.className = 'inline-block px-4 py-1 mx-2 bg-amber-200 text-amber-950 rounded-xl';
+        btnEl.classList.add('bg-rose-500', 'text-white', 'border-rose-600');
+        feedback.classList.add('bg-rose-50', 'text-rose-900');
+        feedback.textContent = `❌ الكلمة الصحيحة هي: ${item.answerDisplay}`;
+      }
+    }
+
+    // Enter key support for writing inputs
+    document.addEventListener('DOMContentLoaded', () => {
+      buildStoryUI();
+      buildArabicKeyboard();
+
+      document.getElementById('quick-write-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkQuickWrite();
+      });
+
+      document.getElementById('writing-answer-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkWritingAnswer();
+      });
+
+      // Preload speech voices
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
